@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-canvas font-sans font-normal text-ink antialiased;
+  }
+  ::selection {
+    background: #b9cfe3;
+    color: #0e3050;
+  }
+  :focus-visible {
+    outline: 2px solid #1d5a8c;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .tnum {
+    font-feature-settings: 'tnum';
+  }
+  .eyebrow {
+    @apply flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-slate-300;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: #1d5a8c;
+  }
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .section-rule::before {
+    content: '';
+    width: 56px;
+    height: 5px;
+    flex: none;
+    background: #1d5a8c;
+  }
+  .section-rule::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .hairline-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(120, 170, 215, 0.17) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 170, 215, 0.17) 1px, transparent 1px),
+      linear-gradient(to right, rgba(120, 170, 215, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 170, 215, 0.07) 1px, transparent 1px);
+    background-size:
+      160px 160px,
+      160px 160px,
+      32px 32px,
+      32px 32px;
+  }
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, rgba(29, 90, 140, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 90, 140, 0.16) 1px, transparent 1px),
+      linear-gradient(to right, rgba(29, 90, 140, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 90, 140, 0.07) 1px, transparent 1px);
+    background-size:
+      160px 160px,
+      160px 160px,
+      32px 32px,
+      32px 32px;
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "company": {
+    "name": "Dijk Fijnmetaal",
+    "tagline": "Gespecialiseerd in hoogwaardige CNC-metaalbewerking en toelevering",
+    "foundedYear": 2004,
+    "description": "Dijk Fijnmetaal is een gespecialiseerd metaalbewerking- en toeleveringsbedrijf gevestigd in Assen. Wij leveren nauwkeurig frees- en draaiwerk van enkelstuks tot middelgrote series voor veeleisende industrieën.",
+    "contact": {
+      "address": "Zadelmakerstraat 12",
+      "postalCode": "9403 VE",
+      "city": "Assen",
+      "country": "Nederland",
+      "phone": "+31 (0)592 408 243",
+      "website": "https://www.dijkfijnmetaal.nl"
+    }
+  },
+  "coreActivities": [
+    {
+      "id": "cnc-milling",
+      "title": "CNC-Frezen",
+      "description": "Hoogwaardige freesbewerkingen van enkelstuks tot middelgrote series met extreme precisie.",
+      "machines": [
+        "Leadwell (Bereik: X760 / Y500 / Z600 mm)",
+        "Hyundai (Bereik: X800 / Y460 / Z500 mm)"
+      ]
+    },
+    {
+      "id": "cnc-turning",
+      "title": "CNC-Draaien",
+      "description": "Nauwkeurige draaibewerkingen met stafaanvoer en hoge capaciteit.",
+      "specifications": {
+        "maxDiameter": "ø 300 mm",
+        "barFeedDiameter": "ø 65 mm",
+        "maxLength": "500 mm"
+      }
+    },
+    {
+      "id": "sawing",
+      "title": "Volautomatisch Zagen",
+      "description": "Snelle en efficiënte voorbereiding van materialen met een geavanceerd machinepark.",
+      "machines": [
+        "Bomar zaagmachine (Capaciteit tot 400 mm)"
+      ]
+    }
+  ],
+  "materials": [
+    "RVS (Roestvast staal)",
+    "Aluminium",
+    "Messing",
+    "Koper",
+    "Diverse hoogwaardige kunststoffen"
+  ],
+  "sectors": [
+    {
+      "name": "Medische industrie",
+      "description": "Onderdelen met extreem lage toleranties en superieure afwerking."
+    },
+    {
+      "name": "Machinebouw",
+      "description": "Betrouwbare en maatvaste componenten voor complexe machine-installaties."
+    },
+    {
+      "name": "Scheepsbouw",
+      "description": "Duurzame, corrosiebestendige onderdelen voor de maritieme sector."
+    },
+    {
+      "name": "Design & Architectuur",
+      "description": "Visueel perfect afgewerkte fijnmetaalonderdelen voor exclusieve toepassingen."
+    }
+  ]
+}
