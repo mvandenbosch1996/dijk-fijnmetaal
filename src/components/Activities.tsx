@@ -85,7 +85,7 @@ export default function Activities() {
         aria-hidden
         className="hairline-grid-dark absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
       />
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <div aria-hidden className="section-rule" />
         <Reveal className="max-w-2xl">
           <p className="eyebrow">Kernactiviteiten</p>

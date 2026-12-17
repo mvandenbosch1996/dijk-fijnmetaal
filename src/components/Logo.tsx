@@ -16,7 +16,7 @@ export default function Logo({ className = '', tone = 'dark' }: { className?: st
         />
         <circle cx="16" cy="16" r="2.4" fill={light ? '#ffffff' : '#1d5a8c'} />
       </svg>
-      <span className={`text-[19px] leading-none tracking-[-0.03em] ${light ? 'text-white' : 'text-ink'}`}>
+      <span className={`text-[17px] leading-none tracking-[-0.03em] ${light ? 'text-white' : 'text-ink'}`}>
         <span className="font-normal">Dijk</span> <span className="font-semibold">Fijnmetaal</span>
         <span className="sr-only"> – {content.company.name}</span>
       </span>

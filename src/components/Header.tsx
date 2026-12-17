@@ -13,7 +13,7 @@ const links = [
 ]
 
 const linkClass =
-  'relative rounded-sm px-3 py-2 text-[15px] text-ink-secondary hover:text-ink active:text-ink-mute'
+  'relative rounded-sm px-4 py-2 text-[13.5px] text-ink-secondary hover:text-ink active:text-ink-mute'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -43,7 +43,7 @@ export default function Header() {
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto max-w-[1200px] px-5 sm:px-8"
+        className="relative mx-auto max-w-[1200px] px-5 sm:px-6"
       >
         <div
           className="relative flex h-[72px] items-center justify-between"
@@ -63,12 +63,12 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <a
               href={phoneHref(content.company.contact.phone)}
-              className="tnum hidden items-center gap-2 rounded-sm px-3 py-2 text-[15px] text-ink-secondary hover:text-ink active:text-ink-mute lg:inline-flex"
+              className="hidden items-center gap-2 rounded-sm px-3 py-2 text-[13px] text-ink-secondary hover:text-ink active:text-ink-mute lg:inline-flex"
             >
               <Phone className="h-4 w-4" aria-hidden />
               {content.company.contact.phone}
             </a>
-            <ButtonLink href="#offerte" className="hidden sm:inline-flex">
+            <ButtonLink href="#offerte" className="hidden min-h-[40px] px-4 text-[13.5px] sm:inline-flex">
               Offerte aanvragen
             </ButtonLink>
             <button

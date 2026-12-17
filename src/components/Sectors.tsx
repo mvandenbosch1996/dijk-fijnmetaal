@@ -74,7 +74,7 @@ export default function Sectors() {
         className="hairline-grid-dark absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
       />
 
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <div aria-hidden className="section-rule" />
         <Reveal className="max-w-2xl">
           <p className="eyebrow">Sectoren</p>
@@ -92,7 +92,7 @@ export default function Sectors() {
               role="tablist"
               aria-label="Sectoren"
               onKeyDown={onKeyDown}
-              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-6 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
             >
               {sectors.map((s, i) => {
                 const V = visuals[s.name]?.icon ?? Cog

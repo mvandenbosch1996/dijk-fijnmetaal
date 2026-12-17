@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 type Variant = 'primary' | 'secondary' | 'onDark'
 
 const base =
-  'group relative inline-flex min-h-[44px] select-none items-center justify-center gap-2 overflow-hidden rounded-md px-6 text-[15px] font-medium leading-none will-change-transform disabled:cursor-not-allowed disabled:opacity-60'
+  'group relative inline-flex min-h-[44px] select-none items-center justify-center gap-2 overflow-hidden rounded-md px-6 text-[14px] font-medium leading-none will-change-transform disabled:cursor-not-allowed disabled:opacity-60'
 
 const skin: Record<Variant, { box: string; hover: string; press: string }> = {
   primary: {

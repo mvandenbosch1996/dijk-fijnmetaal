@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, Cog } from 'lucide-react'
+import { ArrowRight, Check, Phone } from 'lucide-react'
 import { ButtonLink } from './Button'
 import HeroVisual from './HeroVisual'
 import TechGrid from './TechGrid'
-import { content, yearsActive } from '../lib/content'
+import { content, phoneHref, yearsActive } from '../lib/content'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -18,26 +18,27 @@ const checks = ['Enkelstuks tot middelgrote series', 'Frezen, draaien & zagen in
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_70%_60%_at_80%_20%,rgba(47,110,165,0.22),transparent_70%),linear-gradient(180deg,#0a2540_0%,#061a30_100%)] pt-28 sm:pt-[9.5rem]">
+    <section id="top" className="relative isolate overflow-hidden border-b border-white/10 bg-[linear-gradient(100deg,#0f1f39_0%,#11264a_40%,#1b3a66_100%)] pt-28 sm:pt-[9.5rem]">
       <TechGrid />
 
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pb-24">
-        <div className="relative z-10 min-w-0">
-          <div className="border-l-[3px] border-navy-line pl-5 sm:pl-7">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-              className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-primary-subdued"
-            >
-              Gespecialiseerd sinds {content.company.foundedYear}
-            </motion.p>
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,530px)] lg:gap-14 lg:pb-24">
+        <div className="relative z-10 min-w-0 lg:pt-2.5">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease }}
+            className="flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary-subdued"
+          >
+            <span aria-hidden className="h-px w-6 bg-[#d9a441]" />
+            Gespecialiseerd sinds {content.company.foundedYear}
+          </motion.p>
 
+          <div className="mt-[19px] border-l-[3px] border-navy-line pl-3.5">
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease }}
-              className="mt-4 text-[2.25rem] font-medium leading-[1.04] tracking-[-0.035em] text-white sm:text-[3.25rem] lg:text-[3.5rem]"
+              className="text-[2.25rem] font-medium leading-[1.06] tracking-[-0.035em] text-white sm:text-[3.25rem] lg:text-[2.75rem] xl:text-[3.5rem]"
             >
               Luxe precisie in metaalbewerking &amp; CNC-toelevering
             </motion.h1>
@@ -47,7 +48,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease }}
-            className="mt-6 max-w-xl text-body-lg text-slate-300"
+            className="mt-8 max-w-[31.5rem] text-[17px] leading-[1.73] tracking-[-0.005em] text-slate-300"
           >
             {content.company.description}
           </motion.p>
@@ -56,15 +57,19 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row"
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
           >
-            <ButtonLink href="#offerte">
+            <ButtonLink href="#offerte" className="min-h-[48px]">
               Vraag direct een offerte aan
               <ArrowRight className="h-4 w-4" aria-hidden />
             </ButtonLink>
-            <ButtonLink href="#activiteiten" variant="onDark">
-              <Cog className="h-4 w-4" aria-hidden />
-              Bekijk ons machinepark
+            <ButtonLink
+              href={phoneHref(content.company.contact.phone)}
+              variant="onDark"
+              className="min-h-[48px] !bg-transparent !ring-white/45"
+            >
+              <Phone className="h-4 w-4" aria-hidden />
+              Bel {content.company.contact.phone}
             </ButtonLink>
           </motion.div>
 
@@ -72,11 +77,11 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4, ease }}
-            className="mt-7 flex flex-col gap-2 text-[14px] text-slate-200"
+            className="mt-[30px] flex flex-col gap-[9px] text-[14px] leading-6 text-slate-200"
           >
             {checks.map((t) => (
               <li key={t} className="flex items-center gap-2.5">
-                <Check className="h-4 w-4 text-primary-soft" aria-hidden />
+                <Check className="h-4 w-4 text-[#5b9bd5]" aria-hidden />
                 {t}
               </li>
             ))}
@@ -86,12 +91,12 @@ export default function Hero() {
         <HeroVisual />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-5 pb-12 sm:px-8 lg:pb-16">
+      <div className="relative mx-auto max-w-[1200px] px-5 pb-12 sm:px-6 lg:pb-16">
         <motion.dl
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease }}
-          className="tnum grid grid-cols-2 overflow-hidden rounded-lg border border-t-[3px] border-white/15 border-t-navy-line bg-gradient-to-b from-navy/90 to-navy-deep/90 shadow-deep sm:grid-cols-4"
+          className="tnum grid grid-cols-2 overflow-hidden rounded-lg border border-t-[3px] border-white/15 border-t-navy-line bg-[#1e385f]/90 shadow-deep sm:grid-cols-4"
         >
           {stats.map((s, i) => (
             <div

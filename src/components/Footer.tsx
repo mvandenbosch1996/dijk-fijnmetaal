@@ -15,7 +15,7 @@ const headClass = 'font-mono text-[11px] uppercase tracking-[0.18em] text-white'
 export default function Footer() {
   const { company } = content
   return (
-    <footer className="border-t-4 border-primary bg-[#0a101c] px-5 pb-28 pt-huge text-slate-400 md:pb-huge sm:px-8">
+    <footer className="border-t-4 border-primary bg-[#0a101c] px-5 pb-28 pt-huge text-slate-400 md:pb-huge sm:px-6">
       <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo tone="light" />
