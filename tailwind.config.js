@@ -6,6 +6,7 @@ export default {
       colors: {
         primary: { DEFAULT: '#1d5a8c', deep: '#154670', press: '#0e3050', soft: '#4a8bbf', subdued: '#b9cfe3' },
         brand: { 900: '#151b24' },
+        navy: { DEFAULT: '#0a2540', deep: '#061a30', line: '#2f6ea5' },
         ink: { DEFAULT: '#0f172a', secondary: '#334155', mute: '#586779', mute2: '#5b6b7e' },
         canvas: { DEFAULT: '#ffffff', soft: '#f4f6f8', silver: '#e6eaef', mist: '#eef1f5', steel: '#dde3ea' },
         hairline: { DEFAULT: '#d9dfe6', input: '#98a8ba' },

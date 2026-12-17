@@ -13,7 +13,7 @@ const links = [
 ]
 
 const linkClass =
-  'relative rounded-sm px-3 py-2 text-[15px] text-white/80 hover:text-white active:text-white/60'
+  'relative rounded-sm px-3 py-2 text-[15px] text-ink-secondary hover:text-ink active:text-ink-mute'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -34,20 +34,22 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur-xl ${
+        scrolled ? 'border-hairline shadow-float' : 'border-transparent'
+      }`}
+    >
       <motion.div
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto max-w-[1200px]"
+        className="relative mx-auto max-w-[1200px] px-5 sm:px-8"
       >
         <div
-          className={`relative flex items-center justify-between rounded-xl border-b-2 border-primary bg-ink/90 px-4 py-2.5 backdrop-blur-xl ring-1 ring-white/10 sm:px-6 ${
-            scrolled ? 'shadow-deep' : 'shadow-float'
-          }`}
+          className="relative flex h-[72px] items-center justify-between"
         >
           <a href="#top" className="flex items-center rounded-sm" aria-label={`${content.company.name} – naar boven`}>
-            <Logo tone="light" />
+            <Logo />
           </a>
 
           <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-1 md:flex">
@@ -61,12 +63,12 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <a
               href={phoneHref(content.company.contact.phone)}
-              className="tnum hidden items-center gap-2 rounded-sm px-3 py-2 text-[15px] text-white/80 hover:text-white active:text-white/60 lg:inline-flex"
+              className="tnum hidden items-center gap-2 rounded-sm px-3 py-2 text-[15px] text-ink-secondary hover:text-ink active:text-ink-mute lg:inline-flex"
             >
               <Phone className="h-4 w-4" aria-hidden />
               {content.company.contact.phone}
             </a>
-            <ButtonLink href="#offerte" className="hidden ring-1 ring-white/20 sm:inline-flex">
+            <ButtonLink href="#offerte" className="hidden sm:inline-flex">
               Offerte aanvragen
             </ButtonLink>
             <button
@@ -75,7 +77,7 @@ export default function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-white hover:bg-white/10 active:bg-white/20 md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-ink/5 active:bg-ink/10 md:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -91,7 +93,7 @@ export default function Header() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-full mt-2 origin-top rounded-xl border-t-2 border-primary bg-ink p-3 shadow-deep ring-1 ring-white/10 md:hidden"
+              className="absolute inset-x-0 top-full origin-top rounded-b-xl border-t border-hairline bg-white p-3 shadow-deep md:hidden"
             >
               <ul className="flex flex-col">
                 {links.map((l) => (
@@ -99,7 +101,7 @@ export default function Header() {
                     <a
                       href={l.href}
                       onClick={() => setOpen(false)}
-                      className="block rounded-md px-4 py-3 text-body-lg text-white hover:bg-white/10 active:bg-white/15"
+                      className="block rounded-md px-4 py-3 text-body-lg text-ink hover:bg-ink/5 active:bg-ink/10"
                     >
                       {l.label}
                     </a>
