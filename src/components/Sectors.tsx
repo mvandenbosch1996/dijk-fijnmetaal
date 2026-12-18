@@ -86,13 +86,13 @@ export default function Sectors() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[320px_1fr] lg:gap-8">
-          <Reveal>
+        <div className="mt-12 grid min-w-0 gap-6 lg:grid-cols-[320px_1fr] lg:gap-8">
+          <Reveal className="min-w-0">
             <div
               role="tablist"
               aria-label="Sectoren"
               onKeyDown={onKeyDown}
-              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-6 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+              className="grid min-w-0 grid-cols-2 gap-2 lg:flex lg:flex-col"
             >
               {sectors.map((s, i) => {
                 const V = visuals[s.name]?.icon ?? Cog
@@ -109,7 +109,7 @@ export default function Sectors() {
                     aria-controls={`sector-panel-${i}`}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(i)}
-                    className="group relative flex min-h-[56px] shrink-0 items-center gap-3 rounded-lg px-4 py-3 text-left text-white/70 hover:text-white active:scale-[0.98] aria-selected:text-white lg:shrink"
+                    className="group relative flex min-h-[56px] min-w-0 items-center gap-2 rounded-lg px-2.5 py-3 text-left text-white/70 ring-1 ring-white/10 hover:text-white active:scale-[0.98] aria-selected:text-white sm:gap-3 sm:px-4 lg:ring-0"
                   >
                     {selected && (
                       <motion.span
@@ -125,10 +125,10 @@ export default function Sectors() {
                       aria-hidden
                       className="absolute inset-0 rounded-lg bg-white/[0.05] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                     />
-                    <span className="relative flex h-9 w-9 items-center justify-center rounded-md bg-white/10 ring-1 ring-white/10">
+                    <span className="relative flex h-8 w-8 shrink-0 sm:h-9 sm:w-9 items-center justify-center rounded-md bg-white/10 ring-1 ring-white/10">
                       <V className="h-[18px] w-[18px]" aria-hidden />
                     </span>
-                    <span className="relative whitespace-nowrap text-[15px] font-normal lg:whitespace-normal">
+                    <span className="relative min-w-0 text-[14px] font-normal leading-tight sm:text-[15px]">
                       {s.name}
                     </span>
                     <span className="relative ml-auto hidden font-mono text-[11px] tracking-[0.18em] text-white/40 lg:block">
@@ -140,9 +140,9 @@ export default function Sectors() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <div
-              className="relative overflow-hidden rounded-xl border-t-[3px] border-primary bg-white/[0.05] p-2 shadow-deep ring-1 ring-white/15"
+              className="relative w-full min-w-0 max-w-full overflow-hidden rounded-xl border-t-[3px] border-primary bg-white/[0.05] p-2 shadow-deep ring-1 ring-white/15"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -155,9 +155,9 @@ export default function Sectors() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.35, ease }}
-                  className="grid gap-2 rounded-lg md:grid-cols-2"
+                  className="grid min-w-0 gap-2 rounded-lg md:grid-cols-2"
                 >
-                  <div className="flex flex-col justify-between rounded-lg p-6 sm:p-8">
+                  <div className="flex min-w-0 flex-col justify-between break-words rounded-lg p-5 sm:p-8">
                     <div>
                       <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-glow">
                         <Icon className="h-6 w-6" aria-hidden />
