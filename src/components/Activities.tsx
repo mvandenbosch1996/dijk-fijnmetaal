@@ -243,7 +243,7 @@ export default function Activities() {
                   {content.materials.map((m) => (
                     <li
                       key={m}
-                      className="rounded-sm border border-white/30 bg-white px-4 py-2 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink"
+                      className="min-w-0 rounded-sm border border-white/20 bg-white/[0.07] px-3.5 py-2 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_1px_2px_rgba(6,26,48,0.45)] ring-1 ring-inset ring-primary-soft/20 sm:text-[13px]"
                     >
                       {m}
                     </li>

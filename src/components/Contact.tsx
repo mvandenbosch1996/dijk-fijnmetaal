@@ -12,7 +12,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden border-t border-white/10 bg-ink py-20 text-white lg:py-28"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-ink pt-20 text-white section-cta-pad lg:pt-28"
     >
       <div
         aria-hidden

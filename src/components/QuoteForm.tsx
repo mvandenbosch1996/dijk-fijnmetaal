@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, FileBox, Loader2, Send, UploadCloud, X } from 'lucide-react'
 import { Button } from './Button'
 import { content, phoneHref } from '../lib/content'
+import { useLocation } from 'react-router-dom'
 import { PREFILL_EVENT, PREFILL_MARK, TOPIC_MARK, parsePrefillHash, prefillMessage, type QuotePrefill } from '../lib/quotePrefill'
 
 const MAX_FILES = 5
@@ -138,14 +139,33 @@ ${v.message}`
   useEffect(() => {
     const onPrefill = (e: Event) => applyPrefill((e as CustomEvent<QuotePrefill>).detail, true)
     window.addEventListener(PREFILL_EVENT, onPrefill)
-    // Deeplink: #offerte?modus=frezen&maat=120x80x30
-    const fromHash = parsePrefillHash(window.location.hash)
-    if (fromHash) {
-      applyPrefill(fromHash, false)
-      window.setTimeout(() => document.getElementById('offerte')?.scrollIntoView(), 300)
-    }
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill)
   }, [applyPrefill])
+
+  // Deeplink: #offerte?modus=frezen&maat=120x80x30 of #offerte?onderwerp=cnc-frezen&machine=…
+  // Router-navigatie (pushState vanaf subroute of binnen de homepage) vuurt geen hashchange; daarom ook
+  // op de router-locatie reageren, plus hashchange/popstate voor handmatig aangepaste of teruggenavigeerde URL's.
+  const { hash: routerHash } = useLocation()
+  const lastHash = useRef('')
+  useEffect(() => {
+    const sync = (initial: boolean) => {
+      const h = window.location.hash
+      if (h === lastHash.current) return
+      lastHash.current = h
+      const fromHash = parsePrefillHash(h)
+      if (!fromHash) return
+      applyPrefill(fromHash, false)
+      if (initial) window.setTimeout(() => document.getElementById('offerte')?.scrollIntoView(), 300)
+    }
+    sync(true)
+    const onChange = () => sync(false)
+    window.addEventListener('hashchange', onChange)
+    window.addEventListener('popstate', onChange)
+    return () => {
+      window.removeEventListener('hashchange', onChange)
+      window.removeEventListener('popstate', onChange)
+    }
+  }, [applyPrefill, routerHash])
 
   const set =
     <K extends keyof Values>(key: K) =>

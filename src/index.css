@@ -31,6 +31,20 @@
 }
 
 @layer components {
+  /* Secties vlak boven de vaste mobiele CTA-balk: extra ademruimte + safe-area. */
+  .section-cta-pad {
+    padding-bottom: calc(5rem + 4.5rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) {
+    .section-cta-pad {
+      padding-bottom: 5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-cta-pad {
+      padding-bottom: 7rem;
+    }
+  }
   .tnum {
     font-feature-settings: 'tnum';
   }

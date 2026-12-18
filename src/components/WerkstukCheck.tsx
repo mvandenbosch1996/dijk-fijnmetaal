@@ -218,7 +218,7 @@ export default function WerkstukCheck() {
     <section
       id="werkstuk-check"
       aria-labelledby="werkstuk-check-title"
-      className="relative isolate overflow-hidden border-t border-white/10 bg-navy-deep py-20 text-white lg:py-28"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-navy-deep pt-20 text-white section-cta-pad lg:pt-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="hairline-grid-dark absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />

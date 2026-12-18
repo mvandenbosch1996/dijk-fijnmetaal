@@ -16,7 +16,9 @@ export default function HeroVisual() {
       transition={{ delay: 0.12, duration: 0.7, ease }}
       className="m-0 w-full min-w-0"
     >
-      <div className="rounded-sm border border-white/20 p-1.5 sm:p-2">
+      <div className="relative rounded-sm border border-white/15 p-1.5 sm:p-2">
+        <span aria-hidden className="absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2 border-primary-soft" />
+        <span aria-hidden className="absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-primary-soft" />
         <div className="relative aspect-[4/3] overflow-hidden bg-navy-deep">
           <img
             src="/images/draaiwerk-draaibank.jpg"
@@ -29,7 +31,7 @@ export default function HeroVisual() {
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/55 via-transparent to-transparent" />
         </div>
       </div>
-      <figcaption className="tnum mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-slate-400">
+      <figcaption className="tnum mt-4 flex flex-col gap-y-1.5 border-t border-white/10 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 font-mono text-[11px] uppercase leading-[1.6] tracking-[0.12em] text-slate-400 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-6 sm:pb-0">
         {axes && (
           <span>
             Frezen {lead.name} · <span className="text-slate-200">X{axes.x} Y{axes.y} Z{axes.z}</span>
