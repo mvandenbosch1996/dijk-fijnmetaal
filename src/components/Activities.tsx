@@ -27,7 +27,7 @@ function Card({ className = '', children, dark }: CardProps) {
 
 function CardImage({ src, alt, pos = 'center' }: { src: string; alt: string; pos?: string }) {
   return (
-    <div className="relative h-48 shrink-0 overflow-hidden bg-steel-900">
+    <div className="relative h-36 shrink-0 sm:h-48 overflow-hidden bg-steel-900">
       <img
         src={src}
         alt={alt}
@@ -51,13 +51,28 @@ function IconChip({ icon: Icon, index }: { icon: LucideIcon; index: string }) {
   )
 }
 
-function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
+/** Splitst "ø 300 mm" / "500 mm" / "760" in kental, eenheid en Ø-vlag (data blijft uit content.json). */
+function splitMeasure(raw: string, fallbackUnit = '') {
+  const m = raw.trim().match(/^([øØ⌀])?[ ]*([0-9]+(?:[.,][0-9]+)?)[ ]*([a-zA-Z]+)?$/)
+  if (!m) return { dia: false, value: raw, unit: fallbackUnit }
+  return { dia: Boolean(m[1]), value: m[2], unit: m[3] ?? fallbackUnit }
+}
+
+function axisUnit(spec: string) {
+  return spec.match(/([a-zA-Z]+)[ ]*$/)?.[1] ?? ''
+}
+
+function Stat({ label, raw, unit }: { label: string; raw: string; unit?: string }) {
+  const { dia, value, unit: u } = splitMeasure(raw, unit)
   return (
-    <div className="rounded-md bg-canvas-soft px-3 py-2.5 ring-1 ring-hairline">
-      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-mute">{label}</dt>
-      <dd className="tnum mt-0.5 font-mono text-[17px] text-ink">
+    <div className="min-w-0 rounded-md bg-canvas-soft px-2 py-2 ring-1 ring-hairline sm:px-3 sm:py-2.5">
+      <dt className="text-[11px] font-medium uppercase leading-tight tracking-[0.02em] sm:tracking-[0.06em] text-ink-mute">
+        {label}
+      </dt>
+      <dd className="tnum mt-1 whitespace-nowrap font-mono text-[19px] font-semibold leading-none tracking-tight text-ink sm:text-[21px]">
+        {dia && <span aria-label="diameter">Ø</span>}
         {value}
-        {unit && <span className="ml-1 text-[12px] text-ink-mute">{unit}</span>}
+        {u && <span className="ml-0.5 text-[11px] font-medium text-ink-mute sm:text-[12px]">{u}</span>}
       </dd>
     </div>
   )
@@ -68,18 +83,19 @@ export default function Activities() {
   const turning = activity('cnc-turning')
   const sawing = activity('sawing')
   const saw = parseMachine(sawing.machines?.[0] ?? '')
+  const sawUnit = saw.spec.match(/[0-9]+[ ]*([a-zA-Z]+)[ ]*$/)?.[1] ?? ''
   const sawCapacity = saw.spec.match(/(\d+)/)?.[1] ?? ''
 
   const turnSpecs = [
-    { label: 'Max. diameter', value: turning.specifications?.maxDiameter ?? '' },
-    { label: 'Stafaanvoer', value: turning.specifications?.barFeedDiameter ?? '' },
-    { label: 'Max. lengte', value: turning.specifications?.maxLength ?? '' },
+    { label: 'Max. Ø', raw: turning.specifications?.maxDiameter ?? '' },
+    { label: 'Staaf Ø', raw: turning.specifications?.barFeedDiameter ?? '' },
+    { label: 'Lengte', raw: turning.specifications?.maxLength ?? '' },
   ]
 
   return (
     <section
       id="activiteiten"
-      className="relative isolate overflow-hidden border-t border-white/10 bg-slate-800 py-20 text-white lg:py-28"
+      className="relative isolate overflow-hidden border-t border-white/10 bg-slate-800 py-14 text-white sm:py-20 lg:py-28"
     >
       <div
         aria-hidden
@@ -98,30 +114,30 @@ export default function Activities() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-12">
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-5 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <Card className="h-full">
               <CardImage
                 src="/images/dijk-fijnmechanische-bewerking-frezen.jpg"
                 alt="Freesmachine bewerkt een metalen werkstuk"
               />
-              <div className="flex flex-1 flex-col p-8">
+              <div className="flex flex-1 flex-col p-5 sm:p-8">
                 <IconChip icon={Axis3d} index="01" />
-                <h3 className="mt-5 text-display-md font-medium tracking-[-0.02em]">{milling.title}</h3>
+                <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">{milling.title}</h3>
                 <p className="mt-2 text-body-md text-ink-secondary">{milling.description}</p>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="mt-4 grid gap-3 sm:mt-6 sm:gap-4 sm:grid-cols-2">
                   {milling.machines?.map((m) => {
                     const { name, spec } = parseMachine(m)
                     const axes = parseAxes(spec)
                     return (
-                      <div key={m} className="rounded-lg bg-white p-4 ring-1 ring-hairline">
+                      <div key={m} className="rounded-lg bg-white p-3 ring-1 sm:p-4 ring-hairline">
                         <p className="text-[15px] font-medium text-ink">{name}</p>
-                        <p className="text-caption text-ink-mute">Verplaatsingsbereik (mm)</p>
+                        <p className="text-caption text-ink-mute">Verplaatsingsbereik</p>
                         {axes ? (
-                          <dl className="mt-3 grid grid-cols-3 gap-2">
-                            <Stat label="X" value={axes.x} />
-                            <Stat label="Y" value={axes.y} />
-                            <Stat label="Z" value={axes.z} />
+                          <dl className="mt-2.5 grid grid-cols-3 gap-1.5 sm:mt-3 sm:gap-2">
+                            <Stat label="X" raw={axes.x} unit={axisUnit(spec)} />
+                            <Stat label="Y" raw={axes.y} unit={axisUnit(spec)} />
+                            <Stat label="Z" raw={axes.z} unit={axisUnit(spec)} />
                           </dl>
                         ) : (
                           <p className="tnum mt-3 font-mono text-[13px]">{spec}</p>
@@ -137,13 +153,13 @@ export default function Activities() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <Card className="h-full">
               <CardImage src="/images/draaiwerk-draaibank.jpg" alt="Gedraaid RVS-onderdeel op een CNC-draaibank" />
-              <div className="flex flex-1 flex-col p-8">
+              <div className="flex flex-1 flex-col p-5 sm:p-8">
                 <IconChip icon={Disc3} index="02" />
-                <h3 className="mt-5 text-display-md font-medium tracking-[-0.02em]">{turning.title}</h3>
+                <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">{turning.title}</h3>
                 <p className="mt-2 text-body-md text-ink-secondary">{turning.description}</p>
-                <dl className="mt-6 grid grid-cols-3 gap-2 lg:grid-cols-1 xl:grid-cols-3">
+                <dl className="mt-4 grid grid-cols-3 gap-1.5 sm:mt-6 sm:gap-2 lg:grid-cols-1 xl:grid-cols-3">
                   {turnSpecs.map((s) => (
-                    <Stat key={s.label} label={s.label} value={s.value} />
+                    <Stat key={s.label} label={s.label} raw={s.raw} />
                   ))}
                 </dl>
               </div>
@@ -157,19 +173,19 @@ export default function Activities() {
                 alt="Zaagblad snijdt door een metalen profiel"
                 pos="center 25%"
               />
-              <div className="flex flex-1 flex-col p-8">
+              <div className="flex flex-1 flex-col p-5 sm:p-8">
                 <IconChip icon={Slice} index="03" />
-                <h3 className="mt-5 text-display-md font-medium tracking-[-0.02em]">{sawing.title}</h3>
+                <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">{sawing.title}</h3>
                 <p className="mt-2 text-body-md text-ink-secondary">{sawing.description}</p>
-                <div className="mt-6 flex items-end justify-between rounded-lg bg-canvas-soft p-4 ring-1 ring-hairline">
+                <div className="mt-4 flex items-end justify-between gap-3 rounded-lg bg-canvas-soft p-3 sm:mt-6 sm:p-4 ring-1 ring-hairline">
                   <div>
                     <p className="text-[15px] font-medium text-ink">{saw.name}</p>
                     <p className="text-caption text-ink-mute">zaagcapaciteit</p>
                   </div>
-                  <p className="tnum font-mono text-display-md tracking-tight text-ink">
-                    <span className="mr-1.5 text-[13px] text-ink-mute">tot</span>
+                  <p className="tnum whitespace-nowrap font-mono text-[24px] font-semibold leading-none tracking-tight text-ink sm:text-display-md">
+                    <span className="mr-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-ink-mute">tot</span>
                     {sawCapacity}
-                    <span className="ml-1 text-[13px] text-ink-mute">mm</span>
+                    <span className="ml-1 text-[12px] font-medium text-ink-mute">{sawUnit}</span>
                   </p>
                 </div>
               </div>
@@ -178,19 +194,19 @@ export default function Activities() {
 
           <Reveal delay={0.12} className="lg:col-span-7">
             <Card className="h-full" dark>
-              <div className="flex flex-1 flex-col p-8 sm:p-10">
+              <div className="flex flex-1 flex-col p-5 sm:p-10">
                 <div className="flex items-center justify-between">
                   <span className="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white ring-1 ring-white/25">
                     <Layers className="h-5 w-5" aria-hidden />
                   </span>
                   <span className="font-mono text-[11px] tracking-[0.18em] text-white/60">04</span>
                 </div>
-                <h3 className="mt-5 text-display-md font-medium tracking-[-0.02em]">Materialen</h3>
+                <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">Materialen</h3>
                 <p className="mt-2 max-w-md text-body-md text-white/80">
                   Wij bewerken een breed palet aan hoogwaardige materialen, steeds met dezelfde focus op nauwkeurigheid
                   en afwerking.
                 </p>
-                <ul className="mt-8 flex flex-wrap gap-2.5">
+                <ul className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-2.5">
                   {content.materials.map((m) => (
                     <li
                       key={m}
