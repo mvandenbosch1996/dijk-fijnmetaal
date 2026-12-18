@@ -11,6 +11,7 @@ export default {
         canvas: { DEFAULT: '#ffffff', soft: '#f4f6f8', silver: '#e6eaef', mist: '#eef1f5', steel: '#dde3ea' },
         hairline: { DEFAULT: '#d9dfe6', input: '#98a8ba' },
         danger: '#b42318',
+        gold: { DEFAULT: '#d1ac5d', soft: '#e6cd96' },
         steel: {
           50: '#f4f6f9',
           100: '#e8ecf1',

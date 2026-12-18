@@ -1,8 +1,9 @@
-import { useId, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, FileBox, Loader2, Send, UploadCloud, X } from 'lucide-react'
 import { Button } from './Button'
 import { content, phoneHref } from '../lib/content'
+import { PREFILL_EVENT, PREFILL_MARK, parsePrefillHash, prefillMessage, type QuotePrefill } from '../lib/quotePrefill'
 
 const MAX_FILES = 5
 const MAX_SIZE = 25 * 1024 * 1024
@@ -112,6 +113,39 @@ export default function QuoteForm() {
   const describe = (k: keyof Values, hint?: boolean) =>
     [errors[k] ? `${id(k)}-error` : null, hint && !errors[k] ? `${id(k)}-hint` : null].filter(Boolean).join(' ') ||
     undefined
+
+  const applyPrefill = useCallback((p: QuotePrefill, focus: boolean) => {
+    const text = prefillMessage(p)
+    setValues((v) => {
+      const cur = v.message.trim()
+      const message = !cur || cur.startsWith(PREFILL_MARK) ? text : `${text}
+
+${v.message}`
+      return { ...v, message }
+    })
+    setErrors((er) => ({ ...er, message: undefined }))
+    if (focus) {
+      window.setTimeout(() => {
+        const el = document.getElementById(`${uid}-message`) as HTMLTextAreaElement | null
+        if (el) {
+          el.focus({ preventScroll: true })
+          el.setSelectionRange(el.value.length, el.value.length)
+        }
+      }, 450)
+    }
+  }, [uid])
+
+  useEffect(() => {
+    const onPrefill = (e: Event) => applyPrefill((e as CustomEvent<QuotePrefill>).detail, true)
+    window.addEventListener(PREFILL_EVENT, onPrefill)
+    // Deeplink: #offerte?modus=frezen&maat=120x80x30
+    const fromHash = parsePrefillHash(window.location.hash)
+    if (fromHash) {
+      applyPrefill(fromHash, false)
+      window.setTimeout(() => document.getElementById('offerte')?.scrollIntoView(), 300)
+    }
+    return () => window.removeEventListener(PREFILL_EVENT, onPrefill)
+  }, [applyPrefill])
 
   const set =
     <K extends keyof Values>(key: K) =>

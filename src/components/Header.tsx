@@ -7,6 +7,7 @@ import { content, phoneHref } from '../lib/content'
 
 const links = [
   { href: '#activiteiten', label: 'Activiteiten' },
+  { href: '#werkstuk-check', label: 'Werkstuk-check' },
   { href: '#werkwijze', label: 'Werkwijze' },
   { href: '#sectoren', label: 'Sectoren' },
   { href: '#contact', label: 'Contact' },

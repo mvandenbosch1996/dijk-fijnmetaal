@@ -6,6 +6,7 @@ import Hero from './components/Hero'
 import MobileCtaBar from './components/MobileCtaBar'
 import Process from './components/Process'
 import Sectors from './components/Sectors'
+import WerkstukCheck from './components/WerkstukCheck'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Activities />
+        <WerkstukCheck />
         <Process />
         <Sectors />
         <Contact />
