@@ -2,10 +2,20 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Check, Phone } from 'lucide-react'
 import { ButtonLink } from './Button'
 import HeroVisual from './HeroVisual'
-import TechGrid from './TechGrid'
 import { content, phoneHref, yearsActive } from '../lib/content'
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+// Rustig blueprint-raster: ruimer, ~halve opacity, nog maar licht zichtbaar.
+const calmGrid = {
+  backgroundImage: [
+    'linear-gradient(to right, rgba(120,170,215,0.085) 1px, transparent 1px)',
+    'linear-gradient(to bottom, rgba(120,170,215,0.085) 1px, transparent 1px)',
+    'linear-gradient(to right, rgba(120,170,215,0.032) 1px, transparent 1px)',
+    'linear-gradient(to bottom, rgba(120,170,215,0.032) 1px, transparent 1px)',
+  ].join(','),
+  backgroundSize: '200px 200px, 200px 200px, 40px 40px, 40px 40px',
+}
 
 const stats = [
   { value: `${yearsActive}`, label: 'jaar ervaring' },
@@ -19,7 +29,17 @@ const checks = ['Enkelstuks tot middelgrote series', 'Frezen, draaien & zagen in
 export default function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden border-b border-white/10 bg-[linear-gradient(100deg,#0f1f39_0%,#11264a_40%,#1b3a66_100%)] pt-28 sm:pt-[9.5rem]">
-      <TechGrid />
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* outer: zachte uitloop richting stats-strook en sectie eronder */}
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_92%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_92%)]">
+          {/* inner: raster smelt weg rond kop, tekst en knoppen; blijft voelbaar rechts en aan de randen */}
+          <div
+            style={calmGrid}
+            className="absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_42%,transparent_0%,rgba(0,0,0,0.2)_60%,black_100%)] [-webkit-mask-image:radial-gradient(ellipse_75%_70%_at_50%_42%,transparent_0%,rgba(0,0,0,0.2)_60%,black_100%)] lg:opacity-100 lg:[mask-image:radial-gradient(ellipse_52%_62%_at_27%_46%,transparent_0%,transparent_35%,rgba(0,0,0,0.3)_68%,black_100%)] lg:[-webkit-mask-image:radial-gradient(ellipse_52%_62%_at_27%_46%,transparent_0%,transparent_35%,rgba(0,0,0,0.3)_68%,black_100%)]"
+          />
+        </div>
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-navy-line" />
+      </div>
 
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,530px)] lg:gap-14 lg:pb-24">
         <div className="relative z-10 min-w-0 lg:pt-2.5">
