@@ -2,11 +2,15 @@ import Logo from './Logo'
 import { content, phoneHref } from '../lib/content'
 
 const links = [
-  { href: '#activiteiten', label: 'Activiteiten' },
-  { href: '#werkwijze', label: 'Werkwijze' },
-  { href: '#sectoren', label: 'Sectoren' },
-  { href: '#offerte', label: 'Offerte aanvragen' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#activiteiten', label: 'Activiteiten' },
+  { href: '/bewerkingen/cnc-frezen', label: 'CNC-frezen' },
+  { href: '/bewerkingen/cnc-draaien', label: 'CNC-draaien' },
+  { href: '/bewerkingen/zagen-en-afwerken', label: 'Zagen' },
+  { href: '/machinepark', label: 'Machinepark' },
+  { href: '/#werkwijze', label: 'Werkwijze' },
+  { href: '/#sectoren', label: 'Sectoren' },
+  { href: '/#offerte', label: 'Offerte aanvragen' },
+  { href: '/#contact', label: 'Contact' },
 ]
 
 const linkClass = 'rounded-sm text-slate-400 hover:text-white active:text-white/60'

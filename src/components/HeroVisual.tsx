@@ -26,7 +26,7 @@ export default function HeroVisual() {
           alt="Nauwkeurig gedraaid RVS-onderdeel op een CNC-draaibank"
           width={480}
           height={380}
-          fetchPriority="high"
+          {...{ fetchpriority: 'high' }}
           className="h-full w-full object-cover saturate-[0.85] contrast-[1.05]"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent" />

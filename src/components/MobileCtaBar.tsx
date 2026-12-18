@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { FileText, Phone } from 'lucide-react'
 import { content, phoneHref } from '../lib/content'
 
@@ -8,8 +9,10 @@ const link =
 export default function MobileCtaBar() {
   // Pas tonen als de hero-knoppen uit beeld zijn (voorbij gescrold).
   const [visible, setVisible] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
+    setVisible(false)
     const target = document.getElementById('hero-cta')
     if (!target || typeof IntersectionObserver === 'undefined') {
       setVisible(true)
@@ -20,7 +23,7 @@ export default function MobileCtaBar() {
     })
     io.observe(target)
     return () => io.disconnect()
-  }, [])
+  }, [pathname])
 
   return (
     <nav
@@ -34,7 +37,7 @@ export default function MobileCtaBar() {
         <Phone className="h-4 w-4" aria-hidden />
         Bel ons
       </a>
-      <a href="#offerte" tabIndex={visible ? 0 : -1} className={`${link} bg-primary text-white hover:brightness-110`}>
+      <a href="/#offerte" tabIndex={visible ? 0 : -1} className={`${link} bg-primary text-white hover:brightness-110`}>
         <FileText className="h-4 w-4" aria-hidden />
         Offerte
       </a>

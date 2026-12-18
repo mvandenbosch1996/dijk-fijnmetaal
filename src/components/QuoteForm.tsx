@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, FileBox, Loader2, Send, UploadCloud, X } from 'lucide-react'
 import { Button } from './Button'
 import { content, phoneHref } from '../lib/content'
-import { PREFILL_EVENT, PREFILL_MARK, parsePrefillHash, prefillMessage, type QuotePrefill } from '../lib/quotePrefill'
+import { PREFILL_EVENT, PREFILL_MARK, TOPIC_MARK, parsePrefillHash, prefillMessage, type QuotePrefill } from '../lib/quotePrefill'
 
 const MAX_FILES = 5
 const MAX_SIZE = 25 * 1024 * 1024
@@ -118,7 +118,7 @@ export default function QuoteForm() {
     const text = prefillMessage(p)
     setValues((v) => {
       const cur = v.message.trim()
-      const message = !cur || cur.startsWith(PREFILL_MARK) ? text : `${text}
+      const message = !cur || cur.startsWith(PREFILL_MARK) || cur.startsWith(TOPIC_MARK) ? text : `${text}
 
 ${v.message}`
       return { ...v, message }

@@ -1,20 +1,36 @@
 import type { Mode } from './fitCheck'
+import { machines, type TopicKey } from './machines'
 
 export interface QuotePrefill {
-  mode: Mode
-  /** Maten in mm, in de volgorde van de modus (frezen: L,B,H — draaien: ø,L). */
+  /** Alleen bij maten uit de Werkstuk-check. */
+  mode?: Mode
+  /** Maten in mm, in de volgorde van de modus (frezen: L,B,H — draaien: ø,L). Leeg bij een onderwerp-prefill. */
   dims: number[]
   machine?: string
   rotated?: boolean
   verdict?: string
+  /** Prefill vanaf een bewerkings- of machinepagina. */
+  topic?: TopicKey
 }
 
 export const PREFILL_EVENT = 'dijk:quote-prefill'
 export const PREFILL_MARK = 'Werkstuk-check:'
+export const TOPIC_MARK = 'Aanvraag:'
+
+export const TOPICS: Record<TopicKey, string> = {
+  'cnc-frezen': 'CNC-frezen',
+  'cnc-draaien': 'CNC-draaien',
+  zagen: 'Volautomatisch zagen',
+}
 
 const nl = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 1 })
 
 export function prefillMessage(p: QuotePrefill): string {
+  if (p.topic) {
+    const lines = [`${TOPIC_MARK} ${TOPICS[p.topic]}${p.machine ? ` op ${p.machine}` : ''}`]
+    lines.push('Materiaal, afmetingen, aantal en gewenste levertijd: ')
+    return lines.join('\n')
+  }
   const d = p.dims.map((n) => nl.format(n))
   const size =
     p.mode === 'frezen'
@@ -26,15 +42,32 @@ export function prefillMessage(p: QuotePrefill): string {
   return lines.join('\n')
 }
 
-/** Hash-vorm: #offerte?modus=frezen&maat=120x80x30 — deelbaar en bookmarkbaar. */
+/** Hash-vorm: #offerte?modus=frezen&maat=120x80x30 of #offerte?onderwerp=cnc-frezen&machine=Leadwell — deelbaar en bookmarkbaar. */
 export function prefillHash(p: QuotePrefill): string {
+  if (p.topic) {
+    const q = new URLSearchParams({ onderwerp: p.topic })
+    if (p.machine) q.set('machine', p.machine)
+    return `#offerte?${q.toString()}`
+  }
   return `#offerte?modus=${p.mode}&maat=${p.dims.join('x')}`
 }
+
+/** Link naar de offerte-sectie op de homepage (werkt vanaf elke route). */
+export const quoteHref = (topic: TopicKey, machine?: string) => `/${prefillHash({ dims: [], topic, machine })}`
 
 export function parsePrefillHash(hash: string): QuotePrefill | null {
   const m = hash.match(/^#offerte\?(.*)$/)
   if (!m) return null
   const q = new URLSearchParams(m[1])
+
+  const topic = q.get('onderwerp')
+  if (topic) {
+    if (!Object.prototype.hasOwnProperty.call(TOPICS, topic)) return null
+    // Machinenaam alleen overnemen als hij in de eigen machinelijst voorkomt (geen vrije tekst in het formulier).
+    const machine = machines().find((x) => x.name === q.get('machine'))?.name
+    return { dims: [], topic: topic as TopicKey, machine }
+  }
+
   const mode = q.get('modus')
   if (mode !== 'frezen' && mode !== 'draaien') return null
   const dims = (q.get('maat') ?? '').split('x').map(Number)

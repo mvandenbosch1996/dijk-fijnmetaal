@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Axis3d, Disc3, Layers, Slice, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Axis3d, Disc3, Layers, Slice, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import Reveal from './Reveal'
 import { activity, content, parseAxes, parseMachine } from '../lib/content'
@@ -37,6 +37,29 @@ function CardImage({ src, alt, pos = 'center' }: { src: string; alt: string; pos
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
     </div>
+  )
+}
+
+/** Titel als gestrekte link: de hele kaart is klikbaar, met zichtbare focus-ring op de kaart. */
+function CardTitle({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">
+      <a
+        href={href}
+        className="rounded-sm after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-primary"
+      >
+        {children}
+      </a>
+    </h3>
+  )
+}
+
+function MoreLink({ label }: { label: string }) {
+  return (
+    <p aria-hidden className="mt-auto flex items-center gap-1.5 pt-4 text-[14px] font-medium text-primary group-hover:underline sm:pt-5">
+      {label}
+      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+    </p>
   )
 }
 
@@ -112,6 +135,13 @@ export default function Activities() {
             Van enkelstuks tot middelgrote series: drie kernprocessen, één streven naar maatvaste, strak afgewerkte
             componenten.
           </p>
+          <a
+            href="/machinepark"
+            className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-sm font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-primary-subdued underline-offset-4 hover:text-white hover:underline active:text-white/70"
+          >
+            Alle machines bekijken
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </a>
         </Reveal>
 
         <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-5 lg:grid-cols-12">
@@ -123,7 +153,7 @@ export default function Activities() {
               />
               <div className="flex flex-1 flex-col p-5 sm:p-8">
                 <IconChip icon={Axis3d} index="01" />
-                <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">{milling.title}</h3>
+                <CardTitle href="/bewerkingen/cnc-frezen">{milling.title}</CardTitle>
                 <p className="mt-2 text-body-md text-ink-secondary">{milling.description}</p>
                 <div className="mt-4 grid gap-3 sm:mt-6 sm:gap-4 sm:grid-cols-2">
                   {milling.machines?.map((m) => {
@@ -146,6 +176,7 @@ export default function Activities() {
                     )
                   })}
                 </div>
+                <MoreLink label="Bekijk CNC-frezen" />
               </div>
             </Card>
           </Reveal>
@@ -155,13 +186,14 @@ export default function Activities() {
               <CardImage src="/images/draaiwerk-draaibank.jpg" alt="Gedraaid RVS-onderdeel op een CNC-draaibank" />
               <div className="flex flex-1 flex-col p-5 sm:p-8">
                 <IconChip icon={Disc3} index="02" />
-                <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">{turning.title}</h3>
+                <CardTitle href="/bewerkingen/cnc-draaien">{turning.title}</CardTitle>
                 <p className="mt-2 text-body-md text-ink-secondary">{turning.description}</p>
                 <dl className="mt-4 grid grid-cols-3 gap-1.5 sm:mt-6 sm:gap-2 lg:grid-cols-1 xl:grid-cols-3">
                   {turnSpecs.map((s) => (
                     <Stat key={s.label} label={s.label} raw={s.raw} />
                   ))}
                 </dl>
+                <MoreLink label="Bekijk CNC-draaien" />
               </div>
             </Card>
           </Reveal>
@@ -175,7 +207,7 @@ export default function Activities() {
               />
               <div className="flex flex-1 flex-col p-5 sm:p-8">
                 <IconChip icon={Slice} index="03" />
-                <h3 className="mt-4 text-display-md sm:mt-5 font-medium tracking-[-0.02em]">{sawing.title}</h3>
+                <CardTitle href="/bewerkingen/zagen-en-afwerken">{sawing.title}</CardTitle>
                 <p className="mt-2 text-body-md text-ink-secondary">{sawing.description}</p>
                 <div className="mt-4 flex items-end justify-between gap-3 rounded-lg bg-canvas-soft p-3 sm:mt-6 sm:p-4 ring-1 ring-hairline">
                   <div>
@@ -188,6 +220,7 @@ export default function Activities() {
                     <span className="ml-1 text-[12px] font-medium text-ink-mute">{sawUnit}</span>
                   </p>
                 </div>
+                <MoreLink label="Bekijk zagen" />
               </div>
             </Card>
           </Reveal>
