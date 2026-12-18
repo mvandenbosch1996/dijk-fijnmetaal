@@ -220,14 +220,10 @@ export default function WerkstukCheck() {
       aria-labelledby="werkstuk-check-title"
       className="relative isolate overflow-hidden border-t border-white/10 bg-navy-deep py-20 text-white lg:py-28"
     >
-      <div
-        aria-hidden
-        className="hairline-grid-dark absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute -right-40 top-10 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(47,110,165,0.22),transparent)]"
-      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="hairline-grid-dark absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+        <div className="absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(47,110,165,0.22),transparent)]" />
+      </div>
       <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <div aria-hidden className="section-rule" />
         <Reveal className="max-w-2xl">

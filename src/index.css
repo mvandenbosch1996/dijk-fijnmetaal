@@ -7,6 +7,10 @@
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
   }
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-canvas font-sans font-normal text-ink antialiased;
   }
