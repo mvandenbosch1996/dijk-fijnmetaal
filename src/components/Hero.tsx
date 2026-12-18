@@ -28,7 +28,7 @@ const checks = ['Enkelstuks tot middelgrote series', 'Frezen, draaien & zagen in
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden border-b border-white/10 bg-[linear-gradient(100deg,#0f1f39_0%,#11264a_40%,#1b3a66_100%)] pt-28 sm:pt-[9.5rem]">
+    <section id="top" className="relative isolate overflow-hidden border-b border-white/10 bg-[linear-gradient(100deg,#0f1f39_0%,#11264a_40%,#1b3a66_100%)] pt-24 sm:pt-[9.5rem]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {/* outer: zachte uitloop richting stats-strook en sectie eronder */}
         <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_92%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_92%)]">
@@ -41,7 +41,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 top-0 h-[3px] bg-navy-line" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,530px)] lg:gap-14 lg:pb-24">
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-5 pb-12 sm:gap-12 sm:px-6 sm:pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,530px)] lg:gap-14 lg:pb-24">
         <div className="relative z-10 min-w-0 lg:pt-2.5">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -53,14 +53,14 @@ export default function Hero() {
             Gespecialiseerd sinds {content.company.foundedYear}
           </motion.p>
 
-          <div className="mt-[19px] border-l-[3px] border-navy-line pl-3.5">
+          <div className="mt-4 sm:mt-[19px] border-l-[3px] border-navy-line pl-3.5">
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease }}
               className="text-[2.25rem] font-medium leading-[1.06] tracking-[-0.035em] text-white sm:text-[3.25rem] lg:text-[2.75rem] xl:text-[3.5rem]"
             >
-              Luxe precisie in metaalbewerking &amp; CNC-toelevering
+              Precisie in metaalbewerking &amp; CNC-toelevering
             </motion.h1>
           </div>
 
@@ -68,16 +68,17 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease }}
-            className="mt-8 max-w-[31.5rem] text-[17px] leading-[1.73] tracking-[-0.005em] text-slate-300"
+            className="mt-6 max-w-[31.5rem] sm:mt-8 text-[17px] leading-[1.73] tracking-[-0.005em] text-slate-300"
           >
-            {content.company.description}
+            Specialist in nauwkeurig CNC-frezen, draaien en zagen in Assen. Van enkelstuks tot middelgrote series voor industrie en machinebouw.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+            id="hero-cta"
+            className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap"
           >
             <ButtonLink href="#offerte" className="min-h-[48px]">
               Vraag direct een offerte aan
@@ -97,7 +98,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4, ease }}
-            className="mt-[30px] flex flex-col gap-[9px] text-[14px] leading-6 text-slate-200"
+            className="mt-6 flex flex-col gap-2 sm:mt-[30px] sm:gap-[9px] text-[14px] leading-6 text-slate-200"
           >
             {checks.map((t) => (
               <li key={t} className="flex items-center gap-2.5">
